@@ -4,7 +4,7 @@ Tema: Ipanema. Loja: https://nicaactive.lojavirtualnuvem.com.br/
 
 ## Estado
 
-- Última proposta: [v0.3.0](releases/v0.3.0/NOTAS.md), NEW IN, categorias, comunidade, FAQ e rodapé.
+- Última proposta: [v0.4.0](releases/v0.4.0/NOTAS.md), tabela de medidas para a MOVE 01. Anterior: [v0.3.0](releases/v0.3.0/NOTAS.md).
 - Versão publicada: **não confirmada**. Não há acesso ao histórico do editor nesta etapa.
 - Fonte oficial para aplicação: pacote dentro de releases/, após revisão. O arquivo antigo typography/ipanema-cabecalho.css é referência histórica.
 
