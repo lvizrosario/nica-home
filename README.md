@@ -36,3 +36,17 @@ Próxima integração: adaptação ao tema Nuvemshop, catálogo, conta e checkou
 ## Menu principal adaptativo
 Navigation Menu oficial shadcn em src/components/ui/navigation-menu.tsx (fonte original em references/shadcn-navigation-menu.json). Composição e detecção da direção de rolagem em src/navbar.tsx, incluída no mesmo bundle React do carrossel. O cabeçalho se recolhe ao descer após 160 px e reaparece ao subir; tolerâncias de direção evitam oscilações. Mantém o espaço original no layout, reaparece com foco de teclado, permanece disponível com diálogos abertos e respeita movimento reduzido. O menu mobile existente foi preservado.
 
+
+## Testes automatizados (Playwright)
+
+Automatizam o roteiro de `VERIFICACAO.md` contra o protótipo em `dist/` (o servidor `node server.mjs` sobe sozinho na porta 4173).
+
+```bash
+npm install
+npx playwright install chromium   # uma vez
+npm test                          # smoke + overflow + regressão visual
+npm run test:smoke                # sem comparação de screenshots
+npm run test:update               # regrava as referências após mudança visual intencional
+```
+
+Larguras: 1440, 768, 390 e 320 px. Referências em `tests/__screenshots__/`; relatório HTML em `playwright-report/`. Se o Chromium do Playwright não estiver instalado, use `PW_CHROMIUM_PATH=/caminho/do/chrome npm test`.
