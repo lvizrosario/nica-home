@@ -80,3 +80,7 @@ Thumbs.db
 
 # Nao ignorar dist/: contem HTML, CSS, JS e assets autorais do site.
 # Manter package-lock.json para instalacoes reproduziveis.
+
+# Playwright
+playwright-report/
+test-results/
