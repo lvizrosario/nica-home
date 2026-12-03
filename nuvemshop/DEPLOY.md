@@ -7,9 +7,12 @@ Tema de teste: **NICA staging** (id 15032884, clone do Ipanema). Produção: Ipa
 ## Passo a passo (na pasta `theme/`, ignorada pelo Git)
 1. `nuvemshop theme pull --theme-id 15032884` traz o estado atual, inclusive ajustes feitos no editor.
 2. `node ../tools/nuvemshop-css.mjs --release vX.Y.Z --settings config/settings_data.json` troca só o `css_code`.
-3. `git diff` não se aplica (pasta fora do Git); confira com `--check` e olhe o tamanho do arquivo.
+3. Conferir com `--check` (deve dizer "CSS em sincronia"). Guardar antes uma cópia de `config/settings_data.json` para desfazer.
 4. `nuvemshop theme push --theme-id 15032884` e depois `nuvemshop theme preview --theme-id 15032884`.
 5. Validar a prévia (1440, 390, 320 px). Só então publicar: `nuvemshop theme publish --theme-id 15032884` com aprovação do Luiz, registrando em `PUBLICACOES.md`.
+
+## Teste real (03/12/2026)
+No tema NICA staging (15032884): `pull` (333 arquivos), script com a v0.4.0 (10187 caracteres) e `push` com **1 arquivo atualizado** (`config/settings_data.json`), 332 inalterados, sem fork. Prévia: `https://nicaactive.lojavirtualnuvem.com.br/?theme_installation_id=15032884`. Conferência visual da prévia ainda pendente. Node 26 e 22 rodam o script.
 
 ## Reversão
 Publicar de volta o tema anterior (o rebaixado continua na loja). Guardar o id antes de cada publicação.
