@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Raleway:wght@400;700&display=swap');
+:root{--nica-espresso:#3e2c23;--nica-cream:#f6f1e9;--nica-oat:#d8c9b8;--nica-gelo:#fcfcfa;--heading-font:"Raleway",sans-serif;--body-font:"Jost",sans-serif;--title-font-weight:700}
+/* NICA v0.4.4 — tipografia: títulos em Raleway Bold, Jost no restante */
+body{font-synthesis-weight:none}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,.heading-block{font-weight:700;letter-spacing:0}
+.user-content,.accordion-item-body{font-size:16px;line-height:1.65}
+.nav-list-link,.nav-panel-link,.utility-text,.header-dropdown-link{font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.nav-list-link{font-size:14px}
+.product-item-name{font-size:15px;font-weight:500;letter-spacing:.06em}
+.product-item-price{font-size:16px;font-weight:500}
+.btn{font-weight:500;letter-spacing:.06em}
+#ns-section-banners_grid_3_vertical { background:var(--nica-cream,#f6f1e9); color:var(--nica-espresso,#3e2c23); padding-bottom:48px; }
+#ns-section-banners_grid_3_vertical .flex-grid { --cols-md:3 !important; }
+#ns-section-banners_grid_3_vertical .banner-block { color:var(--nica-cream,#f6f1e9) !important; }
+@media(max-width:767px){
+ #ns-section-banners_grid_3_vertical .flex-grid { --cols:1 !important; }
+}
+/* NICA v0.3.2 — newsletter compacta */
+#ns-section-newsletter_1791340072221,
+#ns-section-newsletter_1791340072221 .newsletter-section {
+  background: var(--nica-cream,#f6f1e9) !important;
+  color: var(--nica-espresso,#3e2c23) !important;
+}
+#ns-section-newsletter_1791340072221 .media-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px !important;
+  gap: 12px !important;
+}
+#ns-section-newsletter_1791340072221 .heading-block {
+  margin: 0;
+  font-family: Raleway, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+#ns-section-newsletter_1791340072221 .text-block {
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #74655b;
+}
+#ns-section-newsletter_1791340072221 .text-content p {
+  margin: 0;
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-block {
+  width: 320px;
+  max-width: 100%;
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-wrapper {
+  position: relative;
+  display: flex;
+  border: 1px solid #3e2c2366;
+  border-radius: 999px;
+  background: transparent;
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 54px 10px 18px;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--nica-espresso,#3e2c23) !important;
+  font-size: 14px !important;
+  box-shadow: none;
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-input::placeholder {
+  color: #74655b;
+  opacity: 1;
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 0 !important;
+  border-radius: 50%;
+  background: transparent !important;
+  color: var(--nica-espresso,#3e2c23) !important;
+}
+#ns-section-newsletter_1791340072221 .js-newsletter-form-submit-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-button::after {
+  content: "→";
+  font-size: 20px;
+  line-height: 1;
+}
+#ns-section-newsletter_1791340072221 .newsletter-form-input:focus-visible,
+#ns-section-newsletter_1791340072221 .newsletter-form-button:focus-visible {
+  outline: 2px solid var(--nica-espresso,#3e2c23);
+  outline-offset: 3px;
+}
+/* NICA v0.3.3 — FAQ branco gelo / cartões Cream */
+#ns-section-faq_1791341142657,
+#ns-section-faq_1791341142657 > [data-store] {
+  background: var(--nica-gelo,#fcfcfa) !important;
+  color: var(--nica-espresso,#3e2c23) !important;
+}
+#ns-section-faq_1791341142657 > [data-store] {
+  padding: 40px 24px !important;
+}
+#ns-section-faq_1791341142657 .container {
+  width: 100%;
+  max-width: 1100px;
+  padding-left: 0;
+  padding-right: 0;
+  margin: 0 auto;
+}
+#ns-section-faq_1791341142657 .heading-block {
+  text-align: center;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin: 0;
+}
+#ns-section-faq_1791341142657 .faq-group {
+  display: block;
+}
+#ns-section-faq_1791341142657 .faq-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px !important;
+}
+#ns-section-faq_1791341142657 .accordion-item {
+  border: 0;
+  border-radius: 14px;
+  background: var(--nica-cream,#f6f1e9);
+  color: var(--nica-espresso,#3e2c23);
+  margin: 0;
+}
+#ns-section-faq_1791341142657 .accordion-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+#ns-section-faq_1791341142657 .accordion-item-toggle-text {
+  min-width: 0;
+}
+#ns-section-faq_1791341142657 .accordion-item-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  background: #e8dfd3;
+}
+#ns-section-faq_1791341142657 .accordion-item-toggle-icon svg {
+  visibility: hidden;
+  position: absolute;
+}
+#ns-section-faq_1791341142657 .accordion-item-toggle-icon::before {
+  content: "+";
+  font-size: 18px;
+  line-height: 1;
+}
+#ns-section-faq_1791341142657 .accordion-item:has(.js-accordion-private-content:not([style*="display: none"])) .accordion-item-toggle-icon::before {
+  content: "−";
+}
+#ns-section-faq_1791341142657 .accordion-item-body {
+  padding: 0 18px 18px;
+  color: var(--nica-espresso,#3e2c23);
+  font-size: 16px;
+  line-height: 1.65;
+}
+#ns-section-faq_1791341142657 .accordion-item-header:focus-visible {
+  outline: 2px solid var(--nica-espresso,#3e2c23);
+  outline-offset: -3px;
+}
+@media (max-width: 767px) {
+  #ns-section-faq_1791341142657 > [data-store] { padding: 32px 20px !important; }
+  #ns-section-faq_1791341142657 .accordion-item-header { padding: 14px; font-size: 15px; }
+  #ns-section-faq_1791341142657 .accordion-item-body { padding: 0 14px 18px; }
+}
+/* NICA — rodapé Ipanema */
+#ns-section-footer .footer-content {
+  --footer-background: var(--nica-espresso,#3e2c23) !important;
+  --footer-foreground: var(--nica-cream,#f6f1e9) !important;
+  --footer-foreground-opacity-10:#f6f1e91a !important;
+  --footer-foreground-opacity-20:#f6f1e933 !important;
+  --footer-foreground-opacity-40:#f6f1e966 !important;
+  --footer-foreground-opacity-60:#f6f1e999 !important;
+  background: var(--nica-espresso,#3e2c23) !important;
+  color: var(--nica-cream,#f6f1e9) !important;
+  padding: 48px clamp(20px, 4vw, 48px) 24px !important;
+}
+#ns-section-footer :is(.footer-main-info, .footer-secondary-info) {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+#ns-section-footer .footer-menu-title {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .03em;
+}
+#ns-section-footer .footer-menu-list {
+  display: grid;
+  gap: 8px;
+}
+#ns-section-footer :is(.footer-menu-list a, .footer-institutional-description) {
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#ns-section-footer .footer-menu-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#ns-section-footer :is(a, button):focus-visible {
+  outline: 2px solid var(--nica-cream,#f6f1e9);
+  outline-offset: 3px;
+}
+#ns-section-footer .footer-secondary-info {
+  border-top: 1px solid #f6f1e933;
+  margin-top: 32px;
+  padding-top: 24px;
+}
+#ns-section-footer .footer-logos-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (min-width: 768px) {
+  #ns-section-footer .footer-main-info { column-gap: 40px; }
+}
+@media (max-width: 767px) {
+  #ns-section-footer .footer-content { padding-block: 32px 20px !important; }
+  #ns-section-footer .footer-menu-toggle-title { min-height: 44px; }
+}
+
+/* NICA v0.4.2 — busca: campo branco em pílula (desktop e modal mobile) */
+.search-trigger .utility-text{color:#3e2c23;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.search-container .search-trigger{column-gap:10px}
+.search-form .search-form-field{position:relative;margin:0}
+.search-form .search-input{height:46px;padding:0 52px 0 20px;background:#fff!important;color:#3e2c23!important;border:1px solid #d8c9b8!important;border-radius:999px!important;font-size:16px;letter-spacing:.02em;box-shadow:0 1px 2px rgba(62,44,35,.05);transition:border-color .2s ease,box-shadow .2s ease}
+.search-form .search-input::placeholder{color:#74655b;opacity:1}
+.search-form .search-input:hover{border-color:#bfae9b!important}
+.search-form .search-input:focus{border-color:#3e2c23!important;box-shadow:0 0 0 3px rgba(62,44,35,.1);outline:0}
+.search-form .search-btn{top:50%;right:6px;left:auto;width:34px;height:34px;padding:0;transform:translateY(-50%);border-radius:50%;color:#3e2c23;transition:background-color .2s ease}
+.search-form .search-btn svg{display:block;margin:auto;width:16px;height:16px;fill:currentColor}
+.search-form .search-btn:hover,.search-form .search-btn:focus-visible{background:#f6f1e9}
+.search-suggestions{color:#3e2c23}
+.search-container .search-suggestions{top:calc(100% + 8px);background:#fff;border:1px solid #d8c9b8;border-radius:16px;box-shadow:0 12px 32px rgba(62,44,35,.1);overflow:hidden}
+.search-container .search-suggestions:empty{display:none}
+@media (min-width:768px){.search-form .search-input{font-size:14px}}
+
+/* NICA v0.4.5 — menu Minha conta: cartão branco e botões em pílula */
+.header-account .nav-dropdown-content{top:calc(100% + 12px);right:0;left:auto;min-width:210px;padding:10px;background:#fff;border:1px solid #d8c9b8;border-radius:16px;box-shadow:0 12px 32px rgba(62,44,35,.1);transform:translateY(4px);transition:visibility 0s linear .2s,opacity .2s ease,transform .2s ease}
+.header-account .nav-dropdown-content::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.header-account:hover .nav-dropdown-content,.header-account:focus-within .nav-dropdown-content{transform:none;transition-delay:0s}
+.header-account .header-dropdown-link{display:flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border:1px solid #d8c9b8;border-radius:999px;color:#3e2c23;font-size:12px;white-space:nowrap;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.header-account .header-dropdown-link+.header-dropdown-link{margin-top:8px}
+.header-account .header-dropdown-link:hover{background:#f6f1e9;border-color:#bfae9b}
+.header-account .header-dropdown-link-featured{background:#3e2c23;border-color:#3e2c23;color:#f6f1e9}
+.header-account .header-dropdown-link-featured:hover{background:#5a4236;border-color:#5a4236;color:#f6f1e9}
+.header-account .header-dropdown-link:focus-visible{outline:2px solid #3e2c23;outline-offset:2px}
