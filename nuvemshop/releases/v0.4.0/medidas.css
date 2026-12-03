@@ -1,0 +1,11 @@
+/* NICA v0.4.0 — Tabela de medidas (bloco Código). Incluído também em site.css. */
+.nica-medidas{max-width:760px;margin:0 auto;padding:48px 16px;color:#3e2c23;font-family:Jost,sans-serif}
+.nica-medidas h2{font-family:Raleway,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;text-align:center}
+.nica-medidas-sub{text-align:center;letter-spacing:.3em;text-transform:uppercase;font-size:13px;margin:0 0 24px}
+.nica-medidas-scroll{overflow-x:auto}
+.nica-medidas table{width:100%;border-collapse:collapse;background:#f6f1e9}
+.nica-medidas caption{caption-side:bottom;text-align:left;font-size:12px;letter-spacing:.08em;padding-top:12px}
+.nica-medidas th,.nica-medidas td{border:1px solid #3e2c23;padding:12px 8px;text-align:center}
+.nica-medidas tbody th{text-align:left;font-weight:700;text-transform:uppercase;font-size:13px}
+.nica-medidas thead th{font-weight:700}
+@media (max-width:480px){.nica-medidas{padding:32px 12px}.nica-medidas th,.nica-medidas td{padding:10px 6px;font-size:13px}.nica-medidas tbody th{font-size:11px}}

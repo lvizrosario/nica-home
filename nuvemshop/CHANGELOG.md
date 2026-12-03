@@ -1,5 +1,10 @@
 # Histórico
 
+## v0.4.0 — 2026-12-03 — proposta, revisão pendente
+
+- Bloco Tabela de medidas (P a GG) em HTML acessível, com estilos em desktop e mobile 320px.
+- FAQ passa a citar a tabela e o título ganha peso 700. Pacote completo baseado na v0.3.0. Não publicado.
+
 ## v0.3.0 — 2026-10-06 — proposta, revisão pendente
 
 - NEW IN com quatro colunas nativas e setas por hover/foco; grade de categorias em três colunas desktop.
