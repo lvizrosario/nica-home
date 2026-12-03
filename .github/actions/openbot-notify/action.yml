@@ -1,0 +1,44 @@
+name: Notificar openbot
+description: Envia um evento assinado (HMAC SHA-256) para o webhook do openbot, que aciona os agentes Buggy, Lupa e PM.
+
+inputs:
+  type:
+    description: "Tipo do evento (exemplos: pr.ready, staging.deployed, store.published)."
+    required: true
+  data:
+    description: Payload JSON do evento (vai em "data").
+    required: false
+    default: "{}"
+  webhook-url:
+    description: URL do webhook. Passe sempre de um secret.
+    required: true
+  webhook-secret:
+    description: Segredo HMAC. Passe sempre de um secret.
+    required: true
+  fail-on-error:
+    description: Se "true", falha o job quando o envio falhar. Por padrão só avisa, para não derrubar o CI por causa do openbot.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Enviar evento
+      shell: bash
+      env:
+        OPENBOT_WEBHOOK_URL: ${{ inputs.webhook-url }}
+        OPENBOT_WEBHOOK_SECRET: ${{ inputs.webhook-secret }}
+        EVENT_TYPE: ${{ inputs.type }}
+        EVENT_DATA: ${{ inputs.data }}
+        FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: |
+        if [ -z "$OPENBOT_WEBHOOK_URL" ] || [ -z "$OPENBOT_WEBHOOK_SECRET" ]; then
+          echo "::warning::Secrets OPENBOT_WEBHOOK_URL/OPENBOT_WEBHOOK_SECRET ausentes; evento $EVENT_TYPE não enviado."
+          [ "$FAIL_ON_ERROR" = "true" ] && exit 1
+          exit 0
+        fi
+        if ! node "${{ github.action_path }}/../../scripts/openbot-notify.mjs" --type "$EVENT_TYPE" --data "$EVENT_DATA"; then
+          echo "::warning::Falha ao notificar o openbot ($EVENT_TYPE)."
+          [ "$FAIL_ON_ERROR" = "true" ] && exit 1
+        fi
+        exit 0
