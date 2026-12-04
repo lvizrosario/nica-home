@@ -1,5 +1,10 @@
 # Histórico
 
+## v0.4.2 — 2026-12-04 — proposta, revisão pendente
+
+- Guia de medidas reescrito só com tags e CSS inline aceitos pelas páginas de conteúdo da Nuvemshop (o editor removeria `<section>`, `<caption>` e classes da v0.4.1).
+- CSS inalterado em relação à v0.4.1 (já em produção); sem novo push. Teste automático das tags permitidas.
+
 ## v0.4.1 — 2026-12-03 — proposta, revisão pendente
 
 - Parte do CSS real de produção (baseline capturado em 03/12/2026) e acrescenta só a Tabela de medidas. Substitui a v0.4.0, que apagaria regras de newsletter, FAQ, rodapé e busca existentes na loja.

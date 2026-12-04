@@ -46,13 +46,25 @@ test("a release mais recente preserva o baseline de produção", () => {
   assert.ok(css.startsWith(baseline), `${ultima}/site.css não começa com o baseline; aplicá-lo apagaria CSS da loja`);
 });
 
+// Regras da Nuvemshop para HTML em páginas de conteúdo (Central de Ajuda, 12/09/2025):
+// só estas tags; sem <style>, <script> ou <iframe>; CSS apenas inline (atributo style).
+const TAGS_PERMITIDAS = new Set("a b br div em h1 h2 h3 h4 h5 h6 i img ol li p s span strong table thead th tbody tr td u ul".split(" "));
+
+test("guia-medidas.html só usa tags e atributos aceitos pelas páginas da Nuvemshop", () => {
+  const html = ler("releases", ultima, "guia-medidas.html");
+  const usadas = new Set([...html.matchAll(/<\/?([a-z][a-z0-9]*)/gi)].map((m) => m[1].toLowerCase()));
+  const proibidas = [...usadas].filter((t) => !TAGS_PERMITIDAS.has(t));
+  assert.deepEqual(proibidas, [], `tags removidas pelo editor: ${proibidas.join(", ")}`);
+  assert.ok(!/\son[a-z]+\s*=/i.test(html), "atributo de evento não é aceito");
+});
+
 test("guia-medidas.html tem tamanhos P a GG e 6 medidas completas", () => {
   const html = ler("releases", ultima, "guia-medidas.html");
   const cabecalho = [...html.match(/<thead>[\s\S]*?<\/thead>/)[0].matchAll(/<th[^>]*>([^<]*)<\/th>/g)].map((m) => m[1]);
-  assert.deepEqual(cabecalho, ["Medida", "P", "M", "G", "GG"]);
+  assert.deepEqual(cabecalho.slice(1), ["P", "M", "G", "GG"]);
   const linhas = [...html.match(/<tbody>[\s\S]*?<\/tbody>/)[0].matchAll(/<tr>([\s\S]*?)<\/tr>/g)];
   assert.equal(linhas.length, 6);
-  for (const [, l] of linhas) assert.equal([...l.matchAll(/<td>/g)].length, 4);
+  for (const [, l] of linhas) assert.equal([...l.matchAll(/<td[ >]/g)].length, 5, "linha deve ter rótulo + 4 tamanhos");
 });
 
 const script = join(raiz, "tools", "nuvemshop-css.mjs");
