@@ -1,0 +1,73 @@
+name: Qualidade
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualidade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pacotes-nuvemshop:
+    name: Pacotes Nuvemshop e script de CSS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Sem dependências: usa só node:test. Falha se a release mais recente não
+      # preservar o baseline de produção ou se o script aceitar CSS inesperado.
+      - name: Testar pacotes e script
+        run: npm run test:nuvemshop
+
+  prototipo:
+    name: Protótipo (check, build, Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar sintaxe e tipos
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Falhar se dist/ estiver desatualizado
+        run: |
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            echo "::error::dist/ não corresponde ao resultado de 'npm run build'. Rode o build localmente e inclua dist/ no commit."
+            git status --short -- dist
+            git diff --stat -- dist
+            exit 1
+          fi
+
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes Playwright (smoke e regressão visual)
+        run: npm test -- --trace off
+
+      - name: Anexar relatório se falhar
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
