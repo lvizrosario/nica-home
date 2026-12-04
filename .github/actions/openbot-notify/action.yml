@@ -1,5 +1,5 @@
 name: Notificar openbot
-description: Envia um evento assinado (HMAC SHA-256) para o webhook do openbot, que aciona os agentes Buggy, Lupa e PM.
+description: Envia um evento assinado (HMAC SHA-256) para o webhook do openbot, que aciona os agentes Buggy, Luna e Agulha.
 
 inputs:
   type:

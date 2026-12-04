@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Dispara um webhook assinado para o openbot (agentes Buggy, Lupa e PM).
+// Dispara um webhook assinado para o openbot (agentes Buggy, Luna e Agulha).
 //
 // Uso:
 //   node .github/scripts/openbot-notify.mjs --type pr.ready --data '{"pr":{"number":7}}'
