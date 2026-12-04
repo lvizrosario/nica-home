@@ -12,9 +12,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pacotes-nuvemshop:
+    name: Pacotes Nuvemshop e script de CSS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Sem dependências: usa só node:test. Falha se a release mais recente não
+      # preservar o baseline de produção ou se o script aceitar CSS inesperado.
+      - name: Testar pacotes e script
+        run: npm run test:nuvemshop
+
+  # Mantém o id e o nome "qualidade" do workflow do PR #6, caso algum check obrigatório dependa dele.
   qualidade:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -41,6 +56,18 @@ jobs:
             exit 1
           fi
 
-      # Ainda não há script de teste; roda automaticamente quando "test" for criado.
-      - name: Testes
-        run: npm test --if-present
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes Playwright (smoke e regressão visual)
+        run: npm test -- --trace off
+
+      - name: Anexar relatório se falhar
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
