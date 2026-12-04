@@ -65,7 +65,8 @@ async function enviar(url, { body, headers }) {
         signal: AbortSignal.timeout(10_000),
       });
       if (res.ok) return res.status;
-      ultimo = new Error(`HTTP ${res.status}`);
+      const detalhe = (await res.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 200);
+      ultimo = new Error(`HTTP ${res.status}${detalhe ? ` (${detalhe})` : ""}`);
       // 4xx (exceto 408/429) não adianta repetir: assinatura, URL ou payload errados.
       if (res.status < 500 && res.status !== 408 && res.status !== 429) throw ultimo;
     } catch (err) {
