@@ -26,8 +26,8 @@ jobs:
       - name: Testar pacotes e script
         run: npm run test:nuvemshop
 
-  prototipo:
-    name: Protótipo (check, build, Playwright)
+  # Mantém o id e o nome "qualidade" do workflow do PR #6, caso algum check obrigatório dependa dele.
+  qualidade:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
